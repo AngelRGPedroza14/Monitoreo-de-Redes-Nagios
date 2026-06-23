@@ -1,0 +1,60 @@
+define host {
+    use                     generic-host
+    host_name               lap-edwin
+    alias                   Laptop Windows — lap-edwin
+    address                 192.168.1.14
+    max_check_attempts      3
+    check_period            24x7
+    notification_interval   30
+    notification_period     24x7
+    contact_groups          admins
+}
+
+define service {
+    use generic-service
+    host_name lap-edwin
+    service_description PING
+    check_command check_ping!100.0,20%!500.0,60%
+}
+
+define service {
+    use generic-service
+    host_name lap-edwin
+    service_description CPU Load
+    check_command check_nrpe!CheckCPU warn=80 crit=90 time=5m
+}
+
+define service {
+    use generic-service
+    host_name lap-edwin
+    service_description Memory Usage
+    check_command check_nrpe!CheckMem MaxWarn=80% MaxCrit=90% type=physical
+}
+
+define service {
+    use generic-service
+    host_name lap-edwin
+    service_description Disk C
+    check_command check_nrpe!CheckDriveSize MinWarnFree=15% MinCritFree=5% Drive=C
+}
+
+define service {
+    use generic-service
+    host_name lap-edwin
+    service_description Uptime
+    check_command check_nrpe!CheckUptime warn=0 crit=0
+}
+
+define service {
+    use generic-service
+    host_name lap-edwin
+    service_description Windows Firewall
+    check_command check_nrpe!CheckServiceState MpsSvc
+}
+
+define service {
+    use generic-service
+    host_name lap-edwin
+    service_description RDP Port
+    check_command check_tcp!3389
+}
